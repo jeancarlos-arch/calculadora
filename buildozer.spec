@@ -21,6 +21,9 @@ version = 0.1
 # (list) Application requirements
 requirements = python3,kivy==2.3.0,kivymd==1.1.1,pillow
 
+# (str) python-for-android branch to use, defaults to master
+p4a.branch = release-2024.01.21
+
 # (str) Presplash of the application
 presplash.filename = %(source.dir)s/calcu.png
 
