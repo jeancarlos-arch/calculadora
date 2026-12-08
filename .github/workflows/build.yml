@@ -30,8 +30,10 @@ jobs:
 
       - name: Pre-install Android Build Tools (Aidl)
         run: |
-          mkdir -p ~/.buildozer/android/platform
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root=$HOME/.buildozer/android/platform/android-sdk "build-tools;34.0.0" "platforms;android-33"
+          SDK_DIR="$HOME/.buildozer/android/platform/android-sdk"
+          mkdir -p "$SDK_DIR"
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root="$SDK_DIR" "cmdline-tools;latest" "platform-tools" "build-tools;34.0.0" "platforms;android-33"
+          ln -sfn "$SDK_DIR/cmdline-tools/latest" "$SDK_DIR/tools"
 
       - name: Build with Buildozer
         uses: digreatbrian/buildozer-action@v1
