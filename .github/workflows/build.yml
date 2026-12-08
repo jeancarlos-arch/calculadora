@@ -20,20 +20,17 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .buildozer_global
-          key: buildozer-global-v3-${{ hashFiles('buildozer.spec') }}
+          key: buildozer-global-v4-${{ hashFiles('buildozer.spec') }}
 
       - name: Cache Buildozer directory
         uses: actions/cache@v4
         with:
           path: .buildozer
-          key: ${{ runner.os }}-v3-${{ steps.get-date.outputs.date }}-${{ hashFiles('buildozer.spec') }}
+          key: ${{ runner.os }}-v4-${{ steps.get-date.outputs.date }}-${{ hashFiles('buildozer.spec') }}
 
-      - name: Pre-install Android Build Tools (Aidl)
+      - name: Install latest Buildozer from GitHub
         run: |
-          SDK_DIR="$HOME/.buildozer/android/platform/android-sdk"
-          mkdir -p "$SDK_DIR"
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root="$SDK_DIR" "cmdline-tools;latest" "platform-tools" "build-tools;34.0.0" "platforms;android-33"
-          ln -sfn "$SDK_DIR/cmdline-tools/latest" "$SDK_DIR/tools"
+          pip install --upgrade git+https://github.com/kivy/buildozer.git@master
 
       - name: Build with Buildozer
         uses: digreatbrian/buildozer-action@v1
