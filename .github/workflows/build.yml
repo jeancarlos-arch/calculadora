@@ -20,23 +20,27 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .buildozer_global
-          key: buildozer-global-${{ hashFiles('buildozer.spec') }}
+          key: buildozer-global-v3-${{ hashFiles('buildozer.spec') }}
 
       - name: Cache Buildozer directory
         uses: actions/cache@v4
         with:
           path: .buildozer
-          key: ${{ runner.os }}-${{ steps.get-date.outputs.date }}-${{ hashFiles('buildozer.spec') }}
+          key: ${{ runner.os }}-v3-${{ steps.get-date.outputs.date }}-${{ hashFiles('buildozer.spec') }}
+
+      - name: Pre-install Android Build Tools (Aidl)
+        run: |
+          mkdir -p ~/.buildozer/android/platform
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root=$HOME/.buildozer/android/platform/android-sdk "build-tools;34.0.0" "platforms;android-33"
 
       - name: Build with Buildozer
         uses: digreatbrian/buildozer-action@v1
         id: buildozer
         with:
-          command: buildozer android debug
-          buildozer_version: stable
+          buildozer-cmd: buildozer android debug
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: package
-          path: ${{ steps.buildozer.outputs.filename }}
+          path: bin/*.apk
