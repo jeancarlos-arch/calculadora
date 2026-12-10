@@ -19,7 +19,7 @@ source.include_exts = py,png,jpg,kv,atlas
 version = 0.1
 
 # (list) Application requirements
-requirements = python3,kivy==2.3.0,kivymd==1.1.1,pillow
+requirements = python3,kivy==2.3.0
 
 # (str) python-for-android branch to use, defaults to master
 p4a.branch = release-2024.01.21
@@ -52,8 +52,6 @@ android.ndk = 25b
 # (int) Android NDK API to use. This is the minimum API your app will support, it should usually match android.minapi.
 android.ndk_api = 21
 
-# (str) Android build-tools version to use
-android.build_tools_version = 34.0.0
 
 # (bool) If True, then automatically accept SDK license
 android.accept_sdk_license = True
